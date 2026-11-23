@@ -1,0 +1,292 @@
+
+/* LOGIN FIFTH BLOOM */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.login-body {
+    font-family: 'Inter', sans-serif;
+    color: #292323;
+}
+
+/* IMAGEM DE FUNDO */
+
+.login-background {
+    min-height: 100vh;
+    width: 100%;
+    background-image:
+        linear-gradient(rgba(248, 239, 231, 0.18), rgba(248, 239, 231, 0.18)),
+        url("./assets/fundo-login.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+}
+
+/* ÁREA CENTRAL */
+
+.login-content {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* LOGO */
+
+.login-logo {
+    display: block;
+    margin-bottom: 22px;
+}
+
+.login-logo img {
+    width: 150px;
+    height: 105px;
+    object-fit: contain;
+}
+
+/* QUADRADO DO LOGIN */
+
+.login-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 35px 55px 30px;
+
+    background: rgba(255, 250, 245, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 17px;
+
+    box-shadow: 0 12px 40px rgba(75, 48, 40, 0.10);
+    backdrop-filter: blur(5px);
+}
+
+/* TÍTULO */
+
+.login-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.login-subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #655c58;
+    margin-bottom: 35px;
+}
+
+/* CAMPOS */
+
+.login-step {
+    display: none;
+}
+
+.login-step.active {
+    display: block;
+}
+
+.login-step label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.login-step input {
+    width: 100%;
+    height: 43px;
+    padding: 0 5px;
+
+    border: none;
+    border-bottom: 1px solid #b9a9a1;
+    outline: none;
+    background: transparent;
+
+    font-family: inherit;
+    font-size: 14px;
+    margin-bottom: 27px;
+}
+
+.login-step input:focus {
+    border-bottom: 1px solid #bd858b;
+}
+
+/* BOTÃO CONTINUAR */
+
+.login-button {
+    width: 100%;
+    height: 49px;
+
+    border: none;
+    border-radius: 5px;
+
+    background: #c98f96;
+    color: #fff;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.login-button:hover {
+    background: #b77b84;
+}
+
+/* E-MAIL SELECIONADO */
+
+.selected-email {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.selected-email button {
+    border: none;
+    background: transparent;
+    color: #b77b84;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* SENHA */
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 40px;
+}
+
+.password-field button {
+    position: absolute;
+    right: 5px;
+    top: 7px;
+    border: none;
+    background: transparent;
+    color: #82746e;
+    cursor: pointer;
+}
+
+.forgot-password {
+    display: block;
+    text-align: right;
+    color: #8d666a;
+    font-size: 11px;
+    text-decoration: none;
+    margin-top: -17px;
+    margin-bottom: 20px;
+}
+
+/* DIVISÓRIA */
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0 20px;
+}
+
+.login-divider span {
+    flex: 1;
+    height: 1px;
+    background: #c7b7ae;
+}
+
+.login-divider p {
+    font-size: 12px;
+    color: #655c58;
+}
+
+/* GOOGLE */
+
+.google-button {
+    width: 100%;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    border: none;
+    background: transparent;
+
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.google-button img {
+    width: 19px;
+    height: 19px;
+}
+
+/* CADASTRO */
+
+.register-text {
+    text-align: center;
+    font-size: 12px;
+    color: #655c58;
+    margin-top: 22px;
+}
+
+.register-text a {
+    color: #b77b84;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-text a:hover {
+    text-decoration: underline;
+}
+
+/* MENSAGEM */
+
+.login-message {
+    text-align: center;
+    font-size: 12px;
+    color: #a34f58;
+    margin-top: 12px;
+}
+
+/* CELULAR */
+
+@media (max-width: 550px) {
+
+    .login-background {
+        padding: 25px 15px;
+    }
+
+    .login-logo img {
+        width: 125px;
+        height: 90px;
+    }
+
+    .login-card {
+        padding: 30px 25px;
+    }
+
+    .login-card h1 {
+        font-size: 40px;
+    }
+
+    .login-subtitle {
+        font-size: 12px;
+    }
+}
