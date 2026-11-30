@@ -1,9 +1,10 @@
 
   
-const SUPABASE_URL = "SUPABASE_URL=https://sasofgwkwmzeifcuefsv.supabase.co";
+"javascript"
+import { createClient } from '@supabase/supabase-js';
 
-const SUPABASE_KEY = "SUPABASE_PUBLISHABLE_KEY=sb_publishable_HqkidicUNH93c88AW0XSTQ_LG9sVTVR";
+const SUPABASE_URL = 'https://sasofgwkwmzeifcuefsv.supabase.co';
 
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_KEY = 'sb_publishable_HqkidicUNH93c88AW0XSTQ_LG9sVTVR';
 
-console.log("Supabase conectado!");
+export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
