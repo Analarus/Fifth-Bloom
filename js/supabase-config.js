@@ -1,10 +1,10 @@
 
-  
-"javascript"
-import { createClient } from '@supabase/supabase-js';
+const SUPABASE_URL = "https://sasofgwkwmzeifcuefsv.supabase.co";
 
-const SUPABASE_URL = 'https://sasofgwkwmzeifcuefsv.supabase.co';
+const SUPABASE_KEY = "sb_publishable_HqkidicUNH93c88AW0XSTQ_LG9sVTVR";
 
-const SUPABASE_KEY = 'sb_publishable_HqkidicUNH93c88AW0XSTQ_LG9sVTVR';
+window.supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);

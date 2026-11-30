@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meu carrinho | Fifth Bloom</title>
+
+    <!-- FONTES -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS PRINCIPAL -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- ESTILIZAÇÃO DO CARRINHO -->
+    <style>
+        :root {
+            --rosa: #D99CA3;
+            --rosa-escuro: #C7838B;
+            --rosa-claro: #F8E9E9;
+            --bege: #F8F5F0;
+            --texto: #302A28;
+            --cinza: #77716F;
+            --borda: #D9D2CC;
+            --branco: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--branco);
+            color: var(--texto);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* CONTEÚDO */
+
+        .cart-container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 35px auto 90px;
+        }
+
+        .cart-breadcrumb {
+            font-size: 11px;
+            color: var(--cinza);
+            margin-bottom: 12px;
+        }
+
+        .cart-breadcrumb a {
+            color: var(--cinza);
+            text-decoration: none;
+        }
+
+        .cart-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 600;
+            margin: 0 0 28px;
+            text-transform: uppercase;
+        }
+
+        /* ORGANIZAÇÃO */
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 2.2fr 0.9fr;
+            gap: 55px;
+            align-items: start;
+        }
+
+        /* TABELA DE PRODUTOS */
+
+        .cart-table-header {
+            display: grid;
+            grid-template-columns: minmax(220px, 2.5fr) 0.8fr 0.9fr 0.9fr;
+            gap: 15px;
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--borda);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .cart-table-header span:not(:first-child) {
+            text-align: center;
+        }
+
+        #carrinho-conteudo {
+            width: 100%;
+        }
+
+        /* PRODUTOS GERADOS PELO JAVASCRIPT */
+
+        #carrinho-conteudo .produto-carrinho,
+        #carrinho-conteudo .item-carrinho,
+        #carrinho-conteudo .cart-item {
+            display: grid;
+            grid-template-columns: minmax(220px, 2.5fr) 0.8fr 0.9fr 0.9fr;
+            align-items: center;
+            gap: 15px;
+            padding: 25px 10px;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        #carrinho-conteudo img {
+            max-width: 120px;
+            max-height: 125px;
+            object-fit: contain;
+        }
+
+        #carrinho-conteudo button {
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        #carrinho-conteudo input {
+            width: 55px;
+            padding: 8px;
+            text-align: center;
+            border: 1px solid var(--borda);
+            background: white;
+        }
+
+        /* RESUMO */
+
+        .cart-summary {
+            background: #FCFAF8;
+            padding: 22px;
+            border: 1px solid #EEE8E3;
+        }
+
+        .cart-summary h2 {
+            font-size: 12px;
+            text-transform: uppercase;
+            margin: 0 0 25px;
+            font-weight: 700;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            margin-bottom: 20px;
+        }
+
+        .summary-line strong {
+            font-weight: 600;
+        }
+
+        .summary-divider {
+            border: 0;
+            border-top: 1px solid var(--borda);
+            margin: 18px 0;
+        }
+
+        .summary-total {
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        .checkout-button {
+            width: 100%;
+            padding: 15px 10px;
+            margin-top: 18px;
+            border: none;
+            background: var(--rosa);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .checkout-button:hover {
+            background: var(--rosa-escuro);
+        }
+
+        .shipping-button {
+            display: block;
+            width: 100%;
+            padding: 14px 5px;
+            border: none;
+            background: transparent;
+            color: var(--texto);
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .continue-shopping {
+            display: inline-block;
+            margin-top: 25px;
+            color: var(--rosa-escuro);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* BENEFÍCIOS */
+
+        .cart-benefits {
+            margin-top: 25px;
+        }
+
+        .benefit {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin: 18px 0;
+        }
+
+        .benefit-icon {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #E8D7D7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--rosa-escuro);
+            font-size: 16px;
+        }
+
+        .benefit-text strong {
+            display: block;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        .benefit-text span {
+            display: block;
+            font-size: 9px;
+            color: var(--cinza);
+            margin-top: 3px;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 900px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .cart-summary {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cart-container {
+                width: 94%;
+                margin-top: 25px;
+            }
+
+            .cart-title {
+                font-size: 25px;
+            }
+
+            .cart-table-header {
+                display: none;
+            }
+
+            #carrinho-conteudo .produto-carrinho,
+            #carrinho-conteudo .item-carrinho,
+            #carrinho-conteudo .cart-item {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body data-protected="true">
+
+    <!-- CABEÇALHO -->
+    <div id="topo"></div>
+
+    <main class="cart-container">
+
+        <div class="cart-breadcrumb">
+            <a href="fifth.html">INÍCIO</a> &gt; MEU CARRINHO
+        </div>
+
+        <h1 class="cart-title">Meu carrinho</h1>
+
+        <div class="cart-layout">
+
+            <!-- LISTA DE PRODUTOS -->
+            <section class="cart-products">
+
+                <div class="cart-table-header">
+                    <span>Produto</span>
+                    <span>Preço</span>
+                    <span>Quantidade</span>
+                    <span>Subtotal</span>
+                </div>
+
+                <div id="carrinho-conteudo">
+                    <!-- Os produtos serão carregados pelo js/script.js -->
+                </div>
+
+                <a href="produtos.html" class="continue-shopping">
+                    &larr; Continuar comprando
+                </a>
+
+            </section>
+
+            <!-- RESUMO DO PEDIDO -->
+            <aside class="cart-sidebar">
+
+                <div class="cart-summary">
+
+                    <h2>Resumo do pedido</h2>
+
+                    <div class="summary-line">
+                        <span>Subtotal (produtos)</span>
+                        <strong id="subtotal-carrinho">R$ 0,00</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Frete</span>
+                        <strong id="frete-carrinho">A calcular</strong>
+                    </div>
+
+                    <hr class="summary-divider">
+
+                    <div class="summary-line summary-total">
+                        <span>Total</span>
+                        <strong id="total-carrinho">R$ 0,00</strong>
+                    </div>
+
+                    <button type="button" class="checkout-button" id="finalizar-compra">
+                        Finalizar compra
+                    </button>
+
+                    <button type="button" class="shipping-button" id="calcular-frete">
+                        Calcular frete
+                    </button>
+
+                </div>
+
+                <!-- BENEFÍCIOS -->
+                <div class="cart-benefits">
+
+                    <div class="benefit">
+                        <div class="benefit-icon">✿</div>
+
+                        <div class="benefit-text">
+                            <strong>Beleza com propósito</strong>
+                            <span>Escolhas que valorizam você.</span>
+                        </div>
+                    </div>
+
+                    <div class="benefit">
+                        <div class="benefit-icon">♡</div>
+
+                        <div class="benefit-text">
+                            <strong>Compra segura</strong>
+                            <span>Seus dados protegidos.</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <div id="rodape"></div>
+
+    <!-- SUPABASE -->
+    <script src="https://twtkjbfhqkwczwitmwfj.supabase.co"></script>
+    <script src="js/supabase-config.js"></script>
+
+    <!-- SCRIPTS DA LOJA -->
+    <script src="js/script.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>
